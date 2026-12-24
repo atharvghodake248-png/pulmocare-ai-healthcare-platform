@@ -104,20 +104,24 @@ class ConvNeXtV2XrayService:
     def get_status(self) -> Dict[str, Any]:
         settings = get_settings()
         model_path_str = settings.XRAY_MODEL_PATH.strip()
-        if not model_path_str:
+        model_url_str = settings.XRAY_MODEL_URL.strip()
+        if not model_path_str and not model_url_str:
             return {
                 "configured": False,
                 "model_exists": False,
                 "model_path": None,
                 "model_name": settings.XRAY_MODEL_NAME,
                 "labels": XRAY_LABELS,
-                "message": "XRAY_MODEL_PATH is not configured. Set it in .env to enable AI inference.",
+                "message": "XRAY_MODEL_PATH and XRAY_MODEL_URL are not configured.",
             }
-        p = Path(model_path_str)
+        cache_file = settings.storage_path / "models_cache" / "best_convnextv2.pth"
+        p = Path(model_path_str) if model_path_str else cache_file
+        local_exists = p.is_file()
         return {
             "configured": True,
-            "model_exists": p.is_file(),
-            "model_path": str(p),
+            "model_exists": local_exists or bool(model_url_str),
+            "cached_locally": local_exists,
+            "model_path": str(p) if local_exists else model_url_str,
             "model_name": settings.XRAY_MODEL_NAME,
             "loaded": self._model is not None and self._loaded_path == str(p),
             "model_version": self._model_version,
@@ -287,21 +291,24 @@ class DenseNet121XrayService:
     def get_status(self) -> Dict[str, Any]:
         settings = get_settings()
         path_str = settings.DENSENET_MODEL_PATH.strip()
-        if not path_str:
+        url_str = settings.DENSENET_MODEL_URL.strip()
+        if not path_str and not url_str:
             return {
                 "configured": False,
                 "model_exists": False,
                 "model_path": None,
                 "model_name": settings.DENSENET_MODEL_NAME,
                 "labels": DENSENET_14_LABELS,
-                "message": "DENSENET_MODEL_PATH is not configured.",
+                "message": "DENSENET_MODEL_PATH and DENSENET_MODEL_URL are not configured.",
             }
-        p = Path(path_str)
-        exists = p.is_file() or (p.is_dir() and (p / "data.pkl").is_file())
+        cache_file = settings.storage_path / "models_cache" / "best_model_densenet.pth"
+        p = Path(path_str) if path_str else cache_file
+        local_exists = p.is_file() or (p.is_dir() and (p / "data.pkl").is_file())
         return {
             "configured": True,
-            "model_exists": exists,
-            "model_path": str(p),
+            "model_exists": local_exists or bool(url_str),
+            "cached_locally": local_exists,
+            "model_path": str(p) if local_exists else url_str,
             "model_name": settings.DENSENET_MODEL_NAME,
             "loaded": self._model is not None and self._loaded_path == str(p),
             "model_version": self._model_version,
