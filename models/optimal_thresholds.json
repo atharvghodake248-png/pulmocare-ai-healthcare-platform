@@ -1,0 +1,37 @@
+{
+    "class_names": [
+        "Atelectasis",
+        "Cardiomegaly",
+        "Effusion",
+        "Infiltration",
+        "Mass",
+        "Nodule",
+        "Pneumonia",
+        "Pneumothorax",
+        "Consolidation",
+        "Edema",
+        "Emphysema",
+        "Fibrosis",
+        "Pleural_Thickening",
+        "Hernia",
+        "No Finding"
+    ],
+    "optimal_thresholds": [
+        0.3397902250289917,
+        0.07362667471170425,
+        0.47771215438842773,
+        0.47462403774261475,
+        0.3204069435596466,
+        0.3889867663383484,
+        0.047961607575416565,
+        0.19506293535232544,
+        0.3351022005081177,
+        0.24087803065776825,
+        0.06175738945603371,
+        0.09783176332712173,
+        0.1354518085718155,
+        0.026879768818616867,
+        0.5768896341323853
+    ],
+    "validation_macro_auc": 0.8287832525303989
+}

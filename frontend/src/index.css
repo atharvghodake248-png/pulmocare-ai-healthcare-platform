@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #102A43;
+  --color-accent: #0D9488;
+  --color-accent-hover: #0F766E;
+  --color-bg: #F5F8FC;
+  --color-card: #FFFFFF;
+  --color-text-main: #243B53;
+  --color-text-muted: #627D98;
+  --color-highlight: #F97360;
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-error: #DC2626;
+  --color-border: #E2E8F0;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-main);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+@layer components {
+  .hc-card {
+    @apply bg-white rounded-xl border border-slate-200/80 shadow-sm;
+  }
+  .hc-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white font-semibold text-sm transition-colors disabled:opacity-50;
+  }
+  .hc-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-[#243B53] font-medium text-sm transition-colors;
+  }
+  .hc-input {
+    @apply w-full px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-[#243B53] placeholder:text-[#627D98] text-sm focus:outline-none focus:ring-2 focus:ring-[#0D9488]/30 focus:border-[#0D9488];
+  }
+}

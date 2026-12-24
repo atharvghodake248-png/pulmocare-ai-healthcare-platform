@@ -1,0 +1,29 @@
+# Secrets & Local Env
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.db
+*.sqlite3
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Private Runtime Uploads & Storage
+storage/
+backend/storage/
+
+# Large Model Weights (host on Hugging Face Hub / external storage)
+*.pth
+*.pt
+*.keras
+best_model_densenet/

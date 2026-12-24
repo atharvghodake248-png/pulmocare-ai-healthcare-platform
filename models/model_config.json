@@ -1,0 +1,37 @@
+{
+    "architecture": "convnextv2_tiny.fcmae_ft_in22k_in1k",
+    "num_classes": 15,
+    "image_size": 224,
+    "best_epoch": 4,
+    "validation_macro_auc": 0.8287929990115815,
+    "test_macro_auc": 0.8055,
+    "labels": [
+        "Atelectasis",
+        "Cardiomegaly",
+        "Effusion",
+        "Infiltration",
+        "Mass",
+        "Nodule",
+        "Pneumonia",
+        "Pneumothorax",
+        "Consolidation",
+        "Edema",
+        "Emphysema",
+        "Fibrosis",
+        "Pleural_Thickening",
+        "Hernia",
+        "No Finding"
+    ],
+    "normalization": {
+        "mean": [
+            0.485,
+            0.456,
+            0.406
+        ],
+        "std": [
+            0.229,
+            0.224,
+            0.225
+        ]
+    }
+}

@@ -1,0 +1,29 @@
+{
+    "best_epoch": 4,
+    "validation_macro_auc": 0.8287832525303989,
+    "test_macro_auc_14_diseases": 0.8055061007582729,
+    "no_finding_test_auc": 0.7310883047477188,
+    "macro_precision": 0.1832180030422433,
+    "macro_recall": 0.7882319881552007,
+    "macro_f1": 0.2565206908287632,
+    "micro_precision": 0.17917521489599295,
+    "micro_recall": 0.7445436641756819,
+    "micro_f1": 0.2888406290065151,
+    "per_class_auc": {
+        "Atelectasis": 0.7615354912032113,
+        "Cardiomegaly": 0.8927175118632745,
+        "Effusion": 0.8218863654418834,
+        "Infiltration": 0.7038065020930047,
+        "Mass": 0.8062742861540328,
+        "Nodule": 0.7361412493758703,
+        "Pneumonia": 0.7194141068107762,
+        "Pneumothorax": 0.8533581575135718,
+        "Consolidation": 0.7521249862293704,
+        "Edema": 0.8438619804190717,
+        "Emphysema": 0.893535843903424,
+        "Fibrosis": 0.8129032935938533,
+        "Pleural_Thickening": 0.767433706720901,
+        "Hernia": 0.9120919292935737,
+        "No Finding": 0.7310883047477188
+    }
+}
